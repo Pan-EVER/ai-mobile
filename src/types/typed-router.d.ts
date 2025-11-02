@@ -37,6 +37,41 @@ declare module 'vue-router/auto-routes' {
       { all: ParamValue<false> },
       | never
     >,
+    'AiChat': RouteRecordInfo<
+      'AiChat',
+      '/ai-chat',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/ai-chat/components/bubble/': RouteRecordInfo<
+      '/ai-chat/components/bubble/',
+      '/ai-chat/components/bubble',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/ai-chat/components/bubble-list/': RouteRecordInfo<
+      '/ai-chat/components/bubble-list/',
+      '/ai-chat/components/bubble-list',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/ai-chat/components/sender/': RouteRecordInfo<
+      '/ai-chat/components/sender/',
+      '/ai-chat/components/sender',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    'AiChatBak': RouteRecordInfo<
+      'AiChatBak',
+      '/ai-chat-bak',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     'Charts': RouteRecordInfo<
       'Charts',
       '/charts',
@@ -136,6 +171,36 @@ declare module 'vue-router/auto-routes' {
     'src/pages/[...all].vue': {
       routes:
         | '404'
+      views:
+        | never
+    }
+    'src/pages/ai-chat/index.vue': {
+      routes:
+        | 'AiChat'
+      views:
+        | never
+    }
+    'src/pages/ai-chat/components/bubble/index.vue': {
+      routes:
+        | '/ai-chat/components/bubble/'
+      views:
+        | never
+    }
+    'src/pages/ai-chat/components/bubble-list/index.vue': {
+      routes:
+        | '/ai-chat/components/bubble-list/'
+      views:
+        | never
+    }
+    'src/pages/ai-chat/components/sender/index.vue': {
+      routes:
+        | '/ai-chat/components/sender/'
+      views:
+        | never
+    }
+    'src/pages/ai-chat-bak/index.vue': {
+      routes:
+        | 'AiChatBak'
       views:
         | never
     }

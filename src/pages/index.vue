@@ -10,6 +10,8 @@ const checked = computed({
 })
 
 const menuItems = computed(() => ([
+  { title: t('navbar.AiChat'), route: 'ai-chat' },
+  { title: t('navbar.AiChatBak'), route: 'ai-chat-bak' },
   { title: t('navbar.Mock'), route: 'mock' },
   { title: t('navbar.Charts'), route: 'charts' },
   { title: t('navbar.UnoCSS'), route: 'unocss' },

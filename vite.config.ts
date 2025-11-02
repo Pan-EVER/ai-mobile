@@ -1,13 +1,13 @@
-import path from 'node:path'
-import process from 'node:process'
-import { loadEnv } from 'vite'
-import type { ConfigEnv, UserConfig } from 'vite'
-import { createVitePlugins } from './build/vite'
-import { exclude, include } from './build/vite/optimize'
+import path from "node:path";
+import process from "node:process";
+import { loadEnv } from "vite";
+import type { ConfigEnv, UserConfig } from "vite";
+import { createVitePlugins } from "./build/vite";
+import { exclude, include } from "./build/vite/optimize";
 
 export default ({ mode }: ConfigEnv): UserConfig => {
-  const root = process.cwd()
-  const env = loadEnv(mode, root)
+  const root = process.cwd();
+  const env = loadEnv(mode, root);
 
   return {
     base: env.VITE_APP_PUBLIC_PATH,
@@ -17,29 +17,34 @@ export default ({ mode }: ConfigEnv): UserConfig => {
       host: true,
       port: 3000,
       proxy: {
-        '/api': {
-          target: '', // Your backend API base URL
-          ws: false,
+        "/api": {
+          // target: 'http://8.138.37.133:3000/',
+          target: "http://localhost:3000/",
           changeOrigin: true,
-          rewrite: path => path.replace(/^\/api/, ''),
+          // rewrite: (path) => path.replace(/^\/api/, ''),
+        },
+        "/uploads": {
+          // target: 'http://8.138.37.133:3000/',
+          target: "http://localhost:3000/",
+          changeOrigin: true,
         },
       },
     },
 
     resolve: {
       alias: {
-        '@': path.join(__dirname, './src'),
-        '~': path.join(__dirname, './src/assets'),
-        '~root': path.join(__dirname, '.'),
+        "@": path.join(__dirname, "./src"),
+        "~": path.join(__dirname, "./src/assets"),
+        "~root": path.join(__dirname, "."),
       },
     },
 
     build: {
       cssCodeSplit: false,
       chunkSizeWarningLimit: 2048,
-      outDir: env.VITE_APP_OUT_DIR || 'dist',
+      outDir: env.VITE_APP_OUT_DIR || "dist",
     },
 
     optimizeDeps: { include, exclude },
-  }
-}
+  };
+};

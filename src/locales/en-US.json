@@ -18,7 +18,9 @@
     "ForgotPassword": "❓ Forgot Password",
     "Settings": "⚙️ Settings",
     "404": "⚠️ Page 404",
-    "Undefined": "🤷 Undefined title"
+    "Undefined": "🤷 Undefined title",
+    "AiChat": "AI Chat",
+    "AiChatBak": "AI Chat Backup"
   },
 
   "tabbar": {
